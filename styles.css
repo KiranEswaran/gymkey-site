@@ -17,6 +17,7 @@
   --space-2xl: 3rem;
   --space-3xl: 4rem;
   --space-4xl: 6rem;
+  --masthead: 4.5rem;
 }
 
 * { box-sizing: border-box; }
@@ -74,9 +75,10 @@ img { display: block; max-width: 100%; }
 }
 
 .product-page {
+  min-height: 100vh;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: 5.25rem minmax(0, 1fr);
+  grid-template-rows: var(--masthead) minmax(0, 1fr);
 }
 
 .masthead {
@@ -120,7 +122,11 @@ img { display: block; max-width: 100%; }
 .product-visual {
   position: relative;
   min-width: 0;
-  min-height: 38rem;
+  min-height: 0;
+  /* Pinned to the first screen so a taller buy column (e.g. the waitlist) can't drag the image below the fold. */
+  align-self: start;
+  height: calc(100vh - var(--masthead));
+  height: calc(100svh - var(--masthead));
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -132,30 +138,36 @@ img { display: block; max-width: 100%; }
   content: "";
   position: absolute;
   z-index: -1;
-  left: 20%;
-  right: 5%;
-  bottom: 13%;
-  height: 8%;
+  left: 30%;
+  right: 18%;
+  bottom: 7%;
+  height: 7%;
   border-radius: 50%;
   background: rgb(0 0 0 / 13%);
   filter: blur(2.2rem);
 }
 
 .product-entry {
-  width: min(68rem, 74vw, 108%);
+  max-width: 100%;
   margin: 0;
+  display: flex;
+  justify-content: center;
   transform: translateX(clamp(0rem, 1vw, 0.75rem));
   animation: product-enter 900ms cubic-bezier(.16, 1, .3, 1) both;
 }
 
 .product-object {
   display: block;
-  transform: rotate(-3.2deg);
+  max-width: 100%;
 }
 
+/* The whole key and ring always fit in the first screen, whatever the laptop height. */
 .product-object img {
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - var(--masthead) - 3.5rem);
+  max-height: calc(100svh - var(--masthead) - 3.5rem);
   filter: drop-shadow(0 1.2rem 1.3rem rgb(0 0 0 / 13%));
 }
 
@@ -163,8 +175,9 @@ img { display: block; max-width: 100%; }
   position: relative;
   z-index: 3;
   min-width: 0;
-  align-self: center;
-  padding: clamp(2.5rem, 8vh, 7rem) 0;
+  /* auto margins centre the column but never push its top above the fold */
+  margin-block: auto;
+  padding: clamp(1rem, 4svh, 2.5rem) 0;
 }
 
 h1,
@@ -174,7 +187,8 @@ blockquote { margin-block: 0; }
 
 h1 {
   font-family: var(--display);
-  font-size: clamp(4.4rem, 7.4vw, 7.7rem);
+  font-size: clamp(3.6rem, min(7.4vw, 12.5vh), 7.7rem);
+  font-size: clamp(3.6rem, min(7.4vw, 12.5svh), 7.7rem);
   font-weight: 800;
   letter-spacing: -0.052em;
   line-height: 0.82;
@@ -183,7 +197,7 @@ h1 {
 
 .bundle-picker {
   min-width: 0;
-  margin: clamp(2rem, 5vh, 3.75rem) 0 0;
+  margin: clamp(1.25rem, 3.5svh, 2.5rem) 0 0;
   padding: 0;
   border: 0;
 }
@@ -262,7 +276,7 @@ h1 {
 
 .offer-row {
   margin-top: 0;
-  padding: 1.25rem 0;
+  padding: clamp(0.85rem, 2svh, 1.25rem) 0;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -680,33 +694,39 @@ h1 {
     width: min(calc(100% - 2rem), 46rem);
   }
 
-  .product-page { grid-template-rows: 4.25rem auto; }
+  :root { --masthead: 4rem; }
+
+  .product-page { grid-template-rows: var(--masthead) auto; }
 
   .product-shell {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
-    gap: var(--space-lg);
+    gap: var(--space-sm);
   }
 
   .product-visual {
     min-height: 0;
-    padding-block: 1.25rem;
+    height: auto;
+    align-self: auto;
+    padding-block: 0.75rem 0;
   }
 
   .product-entry {
-    width: min(45rem, calc(100% - 2rem));
     transform: none;
     animation-name: product-enter-stacked;
   }
 
-  .product-visual::after {
-    left: 18%;
-    right: 4%;
-    bottom: 11%;
+  /* Stacked: image takes what's left after the buy box, so the button stays on screen. */
+  .product-object img {
+    max-height: clamp(10rem, calc(100vh - 36rem), 30rem);
+    max-height: clamp(10rem, calc(100svh - 36rem), 30rem);
   }
 
-  .purchase { padding: 0.75rem 0 var(--space-2xl); }
-  h1 { font-size: clamp(4.3rem, 17vw, 7.2rem); }
+  .purchase { margin-block: 0; padding: 0 0 var(--space-2xl); }
+  h1 {
+    font-size: clamp(3rem, min(14vw, 8vh), 6rem);
+    font-size: clamp(3rem, min(14vw, 8svh), 6rem);
+  }
 
   .process-steps {
     width: 100%;
@@ -744,18 +764,28 @@ h1 {
     gap: var(--space-md);
   }
 
-  .product-visual { padding-block: 0.75rem; }
+  :root { --masthead: 3.5rem; }
 
-  .product-entry {
-    width: calc(100% - 1rem);
-    transform: none;
+  .product-visual { padding-block: 0.5rem 0; }
+
+  .product-object img {
+    max-height: clamp(10rem, calc(100vh - 30rem), 24rem);
+    max-height: clamp(10rem, calc(100svh - 30rem), 24rem);
   }
 
-  .product-visual::after { bottom: 9%; }
-  h1 { font-size: clamp(3.75rem, 17.5vw, 5rem); }
-  .bundle-picker { margin-top: 1.35rem; }
-  .bundle-option { min-height: 4.25rem; padding: 0.75rem; }
-  .price { font-size: 2.45rem; }
+  .product-visual::after { bottom: 5%; }
+  h1 {
+    font-size: clamp(3rem, min(14.5vw, 7.4vh), 4.5rem);
+    font-size: clamp(3rem, min(14.5vw, 7.4svh), 4.5rem);
+  }
+  .bundle-picker { margin-top: 1rem; }
+  .bundle-picker legend { margin-bottom: 0.5rem; }
+  .bundle-option { min-height: 3.6rem; padding: 0.6rem 0.75rem; }
+  .offer-row { padding-block: 0.75rem; }
+  .price { font-size: 2.2rem; }
+  .price-label { margin-bottom: 0.35rem; }
+  .price-note { margin-top: 0.4rem; }
+  .checkout-button { min-height: 3.6rem; }
   .stepper { grid-template-columns: 2.35rem 2.65rem 2.35rem; }
   .stepper button { width: 2.35rem; height: 2.45rem; }
 
@@ -791,15 +821,6 @@ h1 {
   .site-footer { min-height: 6.5rem; }
 }
 
-@media (min-width: 67.51rem) and (max-height: 48rem) {
-  .product-page { grid-template-rows: 4.5rem minmax(0, 1fr); }
-  .product-visual { min-height: 32rem; }
-  .product-entry { width: min(58rem, 66vw, 104%); }
-  .purchase { padding-block: var(--space-xl); }
-  h1 { font-size: clamp(4.4rem, 6.9vw, 6.6rem); }
-  .bundle-picker { margin-top: 1.75rem; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
@@ -810,18 +831,7 @@ h1 {
   }
 }
 
-/* Launch copy: hero lead, trust strip and footer links (Nov 2026). */
-.hero-lead {
-  max-width: 29rem;
-  margin-top: 1.25rem;
-  color: var(--ink);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-.hero-lead + .bundle-picker,
-.hero-lead + .product-form .bundle-picker { margin-top: clamp(1.5rem, 3.5vh, 2.5rem); }
-
+/* Launch copy: trust strip and footer links (Nov 2026). */
 .trust-strip {
   margin: 1rem 0 0;
   padding: 0;
@@ -877,8 +887,6 @@ h1 {
 .footer-links a:hover { text-decoration-color: var(--ink); }
 
 @media (max-width: 36rem) {
-  .hero-lead { font-size: 0.95rem; }
-
   .site-footer {
     flex-direction: column;
     align-items: flex-start;

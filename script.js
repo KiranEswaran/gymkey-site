@@ -98,13 +98,13 @@ faqItems.forEach((item) => {
 
 if (checkoutEndpoint && checkoutButton && checkoutLabel) {
   checkoutButton.disabled = false;
-  checkoutLabel.textContent = "Continue to secure checkout";
-  setStatus("Quantity and total will be confirmed in Stripe before payment.");
+  checkoutLabel.textContent = "Go to checkout";
+  setStatus("You’ll see your quantity and total before you pay.");
 
   checkoutButton.addEventListener("click", async () => {
     checkoutButton.disabled = true;
     checkoutLabel.textContent = "Opening checkout…";
-    setStatus("Creating a secure checkout session.");
+    setStatus("Taking you to checkout.");
 
     try {
       const response = await fetch(checkoutEndpoint, {
@@ -121,8 +121,8 @@ if (checkoutEndpoint && checkoutButton && checkoutLabel) {
       window.location.assign(payload.url);
     } catch {
       checkoutButton.disabled = false;
-      checkoutLabel.textContent = "Try secure checkout again";
-      setStatus("Checkout is temporarily unavailable. No payment was taken.", true);
+      checkoutLabel.textContent = "Try checkout again";
+      setStatus("Checkout isn’t working right now. You haven’t been charged.", true);
     }
   });
 }
