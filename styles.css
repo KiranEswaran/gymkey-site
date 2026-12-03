@@ -479,19 +479,6 @@ h1 {
   object-position: center;
 }
 
-.app-screen-frame::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 3.5rem;
-  height: 4.7rem;
-  border-radius: 0 1.2rem 0 0;
-  background: #fff;
-}
-
-.app-screen-frame--dark::after { background: #111210; }
-
 .reviews {
   padding-top: clamp(4rem, 6vw, 6rem);
   padding-bottom: clamp(2.5rem, 3vw, 3.5rem);
@@ -686,7 +673,7 @@ h1 {
   outline-offset: 3px;
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 67.5rem) {
   .product-page,
   .content-section,
   .site-footer {
@@ -804,7 +791,7 @@ h1 {
   .site-footer { min-height: 6.5rem; }
 }
 
-@media (min-width: 60.01rem) and (max-height: 48rem) {
+@media (min-width: 67.51rem) and (max-height: 48rem) {
   .product-page { grid-template-rows: 4.5rem minmax(0, 1fr); }
   .product-visual { min-height: 32rem; }
   .product-entry { width: min(58rem, 66vw, 104%); }
@@ -820,5 +807,88 @@ h1 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Launch copy: hero lead, trust strip and footer links (Nov 2026). */
+.hero-lead {
+  max-width: 29rem;
+  margin-top: 1.25rem;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.hero-lead + .bundle-picker,
+.hero-lead + .product-form .bundle-picker { margin-top: clamp(1.5rem, 3.5vh, 2.5rem); }
+
+.trust-strip {
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.trust-strip li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.trust-strip li::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.42rem;
+  height: 0.42rem;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.site-footer {
+  flex-wrap: wrap;
+  padding-block: 1.75rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.footer-links a {
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 160ms ease-out;
+}
+
+.footer-links a:hover { text-decoration-color: var(--ink); }
+
+@media (max-width: 36rem) {
+  .hero-lead { font-size: 0.95rem; }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-lg);
+    padding-block: var(--space-xl);
+  }
+
+  .footer-links a {
+    display: inline-block;
+    padding-block: 0.35rem;
   }
 }

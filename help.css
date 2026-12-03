@@ -1,0 +1,22 @@
+/* Companion pages reuse the approved storefront type and colour system. */
+.help-shell { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.help-header { min-height: 5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
+.help-header nav { display: flex; gap: 1.25rem; }
+.help-header a, .help-content a, .help-footer a { color: var(--ink); text-underline-offset: .2em; }
+.help-header nav a { font-size: .875rem; padding-block: .75rem; }
+.help-header [aria-current="page"] { text-decoration-thickness: 2px; }
+.help-brand { display: inline-flex; align-items: center; gap: .7rem; font-weight: 800; letter-spacing: .13em; text-decoration: none; }
+.help-brand::before { content: ""; width: 1.5rem; height: .4rem; border: 1px solid var(--ink); border-radius: 10rem; background: var(--lime); }
+.help-content { width: min(100%, 45rem); padding-block: clamp(2rem, 6vw, 4.5rem); overflow-wrap: break-word; }
+.help-content a { overflow-wrap: anywhere; }
+.help-content h1 { margin: 0 0 1rem; font-family: var(--display); font-size: clamp(3rem, 8vw, 5rem); font-weight: 800; line-height: .95; text-transform: uppercase; }
+.help-lead { font-size: 1.25rem; line-height: 1.5; }
+.help-content h2 { margin: 2.5rem 0 .75rem; font-size: 1.4rem; line-height: 1.3; }
+.help-content p, .help-content li { line-height: 1.65; }
+.help-content ul, .help-content ol { padding-left: 1.35rem; }
+.help-content li + li { margin-top: .65rem; }
+.help-meta { color: var(--ink-soft); font-size: .875rem; }
+.help-footer { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 1.5rem; border-top: 1px solid var(--line); font-size: .875rem; }
+.help-shell a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (max-width: 360px) { .help-header { flex-wrap: wrap; padding-block: 1rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

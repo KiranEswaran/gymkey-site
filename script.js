@@ -33,7 +33,11 @@ const renderQuantity = () => {
   const unitPriceCents = isMulti ? multiPriceCents : singlePriceCents;
   if (quantityOutput) quantityOutput.value = String(quantity);
   if (totalPrice) totalPrice.textContent = `A$${money.format((unitPriceCents * quantity) / 100)}`;
-  if (priceNote) priceNote.textContent = isMulti ? "A$69 each · provisional · incl. GST" : "Provisional · incl. GST";
+  if (priceNote) {
+    priceNote.textContent = isMulti
+      ? `A$${money.format(unitPriceCents / 100)} each · Pre-order · Ships December 2026 · AU, US & Canada`
+      : "AUD · Pre-order · Ships December 2026 · AU, US & Canada";
+  }
   if (quantityField) quantityField.hidden = !isMulti;
   if (decreaseButton) decreaseButton.disabled = quantity === (isMulti ? 2 : 1);
   if (increaseButton) increaseButton.disabled = quantity === 10;
