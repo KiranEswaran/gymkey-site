@@ -266,11 +266,11 @@ h1 {
 .bundle-name small,
 .bundle-rate small {
   color: currentColor;
-  font-size: 0.57rem;
+  font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.055em;
   line-height: 1.2;
-  opacity: 0.62;
+  opacity: 0.78;
   text-transform: uppercase;
 }
 
@@ -301,14 +301,14 @@ h1 {
 .stepper {
   margin-top: var(--space-xs);
   display: grid;
-  grid-template-columns: 2.55rem 2.9rem 2.55rem;
+  grid-template-columns: 2.75rem 2.9rem 2.75rem;
   align-items: center;
   border: 1px solid var(--ink);
 }
 
 .stepper button {
-  width: 2.55rem;
-  height: 2.55rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   border: 0;
   background: transparent;

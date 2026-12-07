@@ -35,8 +35,8 @@ const renderQuantity = () => {
   if (totalPrice) totalPrice.textContent = `A$${money.format((unitPriceCents * quantity) / 100)}`;
   if (priceNote) {
     priceNote.textContent = isMulti
-      ? `A$${money.format(unitPriceCents / 100)} each · Pre-order · Ships December 2026 · AU, US & Canada`
-      : "AUD · Pre-order · Ships December 2026 · AU, US & Canada";
+      ? `A$${money.format(unitPriceCents / 100)} each · Pre-order ships Dec 2026 · Free AU shipping · Cancel anytime`
+      : "AUD · Pre-order ships Dec 2026 · Free AU shipping · Cancel anytime";
   }
   if (quantityField) quantityField.hidden = !isMulti;
   if (decreaseButton) decreaseButton.disabled = quantity === (isMulti ? 2 : 1);
